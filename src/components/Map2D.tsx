@@ -43,8 +43,8 @@ const Map2D: React.FC<Map2DProps> = ({ from, to }) => {
     return () => ro.disconnect();
   }, []);
 
-  const srcCoords: [number, number] = [from.lon, from.lat];
-  const destCoords: [number, number] = [to.lon, to.lat];
+  const srcCoords = useMemo<[number, number]>(() => [from.lon, from.lat], [from.lon, from.lat]);
+  const destCoords = useMemo<[number, number]>(() => [to.lon, to.lat], [to.lon, to.lat]);
 
   // Create a mercator projection matching ComposableMap config and current size
   const projection = useMemo(() => {
@@ -75,8 +75,8 @@ const Map2D: React.FC<Map2DProps> = ({ from, to }) => {
       >
         {/* World map */}
         <Geographies geography={geoUrl}>
-          {({ geographies }: { geographies: any[] }) =>
-            geographies.map((geo: any) => (
+          {({ geographies }: { geographies: Array<{ rsmKey: string }> }) =>
+            geographies.map((geo) => (
               <Geography
                 key={geo.rsmKey}
                 geography={geo}

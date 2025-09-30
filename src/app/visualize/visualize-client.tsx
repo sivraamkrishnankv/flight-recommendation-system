@@ -21,15 +21,7 @@ export default function VisualizeClient() {
   const fromCity = findCityByIata(from)!;
   const toCity = findCityByIata(to)!;
 
-  const arcPoints = useMemo(
-    () =>
-      greatCirclePoints(
-        { lat: fromCity.lat, lon: fromCity.lon },
-        { lat: toCity.lat, lon: toCity.lon },
-        128
-      ),
-    [fromCity, toCity]
-  );
+  // Previously used for 3D globe arcs; no longer needed
 
   const heading = useMemo(
     () => initialBearing({ lat: fromCity.lat, lon: fromCity.lon }, { lat: toCity.lat, lon: toCity.lon }),
@@ -39,7 +31,7 @@ export default function VisualizeClient() {
   const sun = useMemo(() => getSunPosition({ lat: fromCity.lat, lon: fromCity.lon }, dt), [fromCity, dt]);
   const scenicSide = useMemo(() => scenicSideRelativeToHeading(heading, sun.azimuth), [heading, sun.azimuth]);
 
-  const [hoverT, setHoverT] = useState<number | null>(null);
+  const [hoverT] = useState<number | null>(null);
 
   const distanceKm = useMemo(
     () => haversineDistanceKm({ lat: fromCity.lat, lon: fromCity.lon }, { lat: toCity.lat, lon: toCity.lon }),

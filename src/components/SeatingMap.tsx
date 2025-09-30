@@ -34,7 +34,7 @@ function generateSeats(rows = 24): Seat[] {
   return seats;
 }
 
-export default function SeatingMap({ from, to, scenicSide, hoverProgress: _hoverProgress, date }: Props) {
+export default function SeatingMap({ from, to, scenicSide, date }: Props) {
   const seats = useMemo(() => generateSeats(28), []);
 
   const goldenIds = useMemo(() => {
@@ -46,6 +46,7 @@ export default function SeatingMap({ from, to, scenicSide, hoverProgress: _hover
 
   const goldenList = useMemo(() => Array.from(goldenIds).sort((a, b) => parseInt(a) - parseInt(b)), [goldenIds]);
 
+  // width retained for layout math
   const width = 700;
   const rowH = 26;        // row height (enlarged)
   const colW = 52;        // column width (enlarged)

@@ -1,10 +1,11 @@
 declare module "react-simple-maps" {
-    import React from "react";
-  
-    export const ComposableMap: React.FC<any>;
-    export const Geographies: React.FC<any>;
-    export const Geography: React.FC<any>;
-    export const Marker: React.FC<any>;
-    export const Line: React.FC<any>;
-  }
+  import React from "react";
+
+  type AnyProps = Record<string, unknown>;
+
+  export const ComposableMap: React.ComponentType<AnyProps>;
+  export const Geographies: React.ComponentType<AnyProps>;
+  export const Geography: React.ComponentType<AnyProps>;
+  export const Marker: React.ComponentType<AnyProps>;
+}
   
