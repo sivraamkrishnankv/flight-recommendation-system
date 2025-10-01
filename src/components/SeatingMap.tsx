@@ -45,7 +45,7 @@ export default function SeatingMap({ from, to, scenicSide, date }: Props) {
 
   const goldenList = useMemo(() => Array.from(goldenIds).sort((a, b) => parseInt(a) - parseInt(b)), [goldenIds]);
 
-  // width retained for layout math
+  // width retained for layout math (keep in use to avoid unused var)
   const width = 700;
   const rowH = 26;        // row height (enlarged)
   const colW = 52;        // column width (enlarged)

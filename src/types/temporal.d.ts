@@ -1,4 +1,5 @@
 declare module "@js-temporal/polyfill" {
-  export const Temporal: any;
+  // Placeholder types removed; module not used in code path anymore.
+  export {}; 
 }
 

@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import tzlookup from "tz-lookup";
 import { findCityByIata } from "@/lib/cities";
-import { greatCirclePoints, initialBearing, haversineDistanceKm } from "@/lib/geo";
+import { initialBearing, haversineDistanceKm } from "@/lib/geo";
 import { getSunPosition, scenicSideRelativeToHeading, computeSunriseSunsetSides, computeScenicSideAlongFlight, getSunTimes } from "@/lib/sun";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
@@ -102,7 +102,7 @@ export default function VisualizeClient() {
   );
   // Instant side at departure (fallback/context)
   const scenicSideInstant = useMemo(() => scenicSideRelativeToHeading(heading, sun), [heading, sun]);
-  const eventsPlaceholder = useMemo(() => ({ sunrise: "none", sunset: "none" as const }), []);
+  // no-op placeholder removed
   const distanceKm = useMemo(
     () => haversineDistanceKm({ lat: fromCity.lat, lon: fromCity.lon }, { lat: toCity.lat, lon: toCity.lon }),
     [fromCity, toCity]
