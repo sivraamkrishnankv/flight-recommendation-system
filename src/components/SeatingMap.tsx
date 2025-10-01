@@ -6,7 +6,6 @@ type Props = {
   from: City;
   to: City;
   scenicSide: "left" | "right" | "none";
-  hoverProgress: number | null;
   date: Date;
 };
 
@@ -104,7 +103,7 @@ export default function SeatingMap({ from, to, scenicSide, date }: Props) {
                   );
                 }
 
-                const golden = goldenIds.has(s.id);
+            const golden = goldenIds.has(s.id);
                 const base = golden
                   ? "fill-[color:var(--color-gold)]/85 stroke-[color:var(--color-gold)] glow-gold"
                   : "fill-[color:var(--color-foreground)]/15 stroke-[color:var(--color-foreground)]/20";
