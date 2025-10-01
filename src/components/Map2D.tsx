@@ -8,6 +8,7 @@ import {
   Marker,
 } from "react-simple-maps";
 import { geoMercator } from "d3-geo";
+import { haversineDistanceKm } from "@/lib/geo";
 import { City } from "@/lib/cities";
 
 const geoUrl =
@@ -45,14 +46,21 @@ const Map2D: React.FC<Map2DProps> = ({ from, to }) => {
 
   const srcCoords = useMemo<[number, number]>(() => [from.lon, from.lat], [from.lon, from.lat]);
   const destCoords = useMemo<[number, number]>(() => [to.lon, to.lat], [to.lon, to.lat]);
+  const mid = useMemo<[number, number]>(() => [(srcCoords[0] + destCoords[0]) / 2, (srcCoords[1] + destCoords[1]) / 2], [srcCoords, destCoords]);
+  const routeKm = useMemo(() => haversineDistanceKm({ lat: from.lat, lon: from.lon }, { lat: to.lat, lon: to.lon }), [from, to]);
+  const dynamicScale = useMemo(() => {
+    // Zoom out for longer routes so both endpoints fit comfortably
+    const s = 200 - Math.min(60, (routeKm / 8000) * 60);
+    return Math.max(110, Math.min(220, s));
+  }, [routeKm]);
 
   // Create a mercator projection matching ComposableMap config and current size
   const projection = useMemo(() => {
     return geoMercator()
-      .scale(180)
-      .center([0, 20])
+      .scale(dynamicScale)
+      .center(mid)
       .translate([size.width / 2, size.height / 2]);
-  }, [size.width, size.height]);
+  }, [size.width, size.height, dynamicScale, mid]);
 
   // Project to pixel coordinates for a precise straight SVG line
   const [x1, y1, x2, y2] = useMemo(() => {
@@ -67,7 +75,7 @@ const Map2D: React.FC<Map2DProps> = ({ from, to }) => {
     <div ref={containerRef} className="w-full h-full bg-gray-900 flex items-center justify-center rounded-xl overflow-hidden">
       <ComposableMap
         projection="geoMercator"
-        projectionConfig={{ scale: 180, center: [0, 20] }}
+        projectionConfig={{ scale: dynamicScale, center: mid }}
         width={size.width}
         height={size.height}
         style={{ width: "100%", height: "100%" }}
